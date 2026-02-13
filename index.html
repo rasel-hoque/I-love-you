@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>Valentine's Love Letter</title>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>💖 Happy Valentine's Day 💖</h1>
+    <button onclick="openLetter()">বেবি এখানে ক্লিক করো</button>
+
+    <div class="letter" id="loveLetter">
+        <h3>My Love ❤️</h3>
+        <p>
+            You are the reason my heart smiles every day.  
+            Every moment with you feels magical.  
+            I promise to love you today, tomorrow & forever. 💕
+        </p>
+    </div>
+</div>
+
+<script>
+function openLetter() {
+    document.getElementById("loveLetter").classList.add("show");
+}
+
+/* Floating Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 60 + 10 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
